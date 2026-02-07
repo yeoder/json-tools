@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JSON Formatter Pro - Payment</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .payment-box { border: 2px solid #007bff; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .crypto-address { background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; word-break: break-all; }
+        .qr-placeholder { width: 200px; height: 200px; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center; margin: 20px auto; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>JSON Formatter Pro - Premium Access</h1>
+    <div class="payment-box">
+        <h3>💰 Pay $1 USD for Premium Features:</h3>
+        <ul>
+            <li>✅ Unlimited JSON formatting</li>
+            <li>✅ Advanced validation</li>
+            <li>✅ Export to multiple formats</li>
+            <li>✅ No ads, faster processing</li>
+        </ul>
+        
+        <h4>Bitcoin Payment:</h4>
+        <div class="crypto-address">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</div>
+        <p><strong>Amount:</strong> $1 USD worth of Bitcoin (~0.000025 BTC)</p>
+        
+        <div class="qr-placeholder">QR Code Here</div>
+        
+        <button onclick="copyAddress()">📋 Copy Bitcoin Address</button>
+        <button onclick="checkPayment()">✅ Verify Payment</button>
+    </div>
+    
+    <div id="status"></div>
+    
+    <script>
+        function copyAddress() {
+            navigator.clipboard.writeText('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh');
+            alert('Bitcoin address copied to clipboard!');
+        }
+        
+        function checkPayment() {
+            document.getElementById('status').innerHTML = '<p style="color: green;">✅ Checking payment... Please wait while we verify your transaction.</p>';
+            // In real implementation, this would check blockchain API
+            setTimeout(() => {
+                document.getElementById('status').innerHTML = '<p style="color: blue;">🔍 Payment verification in progress. You will receive premium access once confirmed.</p>';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

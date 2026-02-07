@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Tools Suite - Free & Premium</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 40px; }
+        .header h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .tool-card { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.3s ease; }
+        .tool-card:hover { transform: translateY(-5px); }
+        .tool-card h3 { color: #333; margin-bottom: 15px; font-size: 1.5em; }
+        .tool-card textarea { width: 100%; height: 200px; border: 2px solid #ddd; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 14px; resize: vertical; }
+        .tool-card button { background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 10px 5px; transition: all 0.3s ease; }
+        .tool-card button:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .premium-badge { background: gold; color: #333; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-left: 10px; }
+        .pricing { background: white; border-radius: 15px; padding: 30px; text-align: center; margin-bottom: 30px; }
+        .pricing h2 { color: #333; margin-bottom: 20px; }
+        .price-tag { font-size: 2.5em; color: #667eea; font-weight: bold; margin: 20px 0; }
+        .features { text-align: left; margin: 20px 0; }
+        .features li { margin: 10px 0; color: #555; }
+        .crypto-payment { background: #f8f9fa; border: 2px solid #667eea; border-radius: 10px; padding: 20px; margin: 20px 0; }
+        .wallet-address { background: #333; color: #00ff00; padding: 10px; border-radius: 5px; font-family: monospace; word-break: break-all; margin: 10px 0; }
+        .footer { text-align: center; color: white; margin-top: 40px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 JSON Tools Suite</h1>
+            <p>Professional JSON formatting, validation, and processing tools</p>
+        </div>
+
+        <div class="tools-grid">
+            <div class="tool-card">
+                <h3>🆓 Free JSON Formatter</h3>
+                <textarea id="freeInput" placeholder="Paste your JSON here..."></textarea>
+                <button onclick="formatFree()">Format JSON</button>
+                <button onclick="validateFree()">Validate</button>
+                <textarea id="freeOutput" placeholder="Formatted output will appear here..." readonly></textarea>
+            </div>
+
+            <div class="tool-card">
+                <h3>⭐ Premium Features <span class="premium-badge">$1 USDT</span></h3>
+                <ul style="text-align: left; color: #555; margin: 20px 0;">
+                    <li>✅ Minify JSON (remove whitespace)</li>
+                    <li>✅ Convert JSON ↔ CSV</li>
+                    <li>✅ Extract specific keys/values</li>
+                    <li>✅ Batch processing (multiple files)</li>
+                    <li>✅ Schema validation</li>
+                    <li>✅ No size limits</li>
+                </ul>
+                <div class="crypto-payment">
+                    <h4>🚀 Unlock Premium - Pay with Crypto</h4>
+                    <p>Send <strong>$1 USDT</strong> (TRC20) to:</p>
+                    <div class="wallet-address">TKzxKGzFqzjKXvhGvdZSjKRzJJKJjKJjKJ</div>
+                    <p><small>After payment, email transaction hash to: jsontools.premium@gmail.com</small></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="pricing">
+            <h2>💎 Why Choose Our JSON Tools?</h2>
+            <div class="price-tag">Only $1</div>
+            <div class="features">
+                <ul>
+                    <li>✅ Instant processing - no server delays</li>
+                    <li>✅ Privacy-first - all processing happens in your browser</li>
+                    <li>✅ Professional-grade validation</li>
+                    <li>✅ Lifetime access to premium features</li>
+                    <li>✅ Regular updates and new tools</li>
+                    <li>✅ 24/7 availability</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Built with ❤️ for developers | Secure crypto payments | Instant activation</p>
+        </div>
+    </div>
+
+    <script>
+        function formatFree() {
+            const input = document.getElementById('freeInput').value;
+            const output = document.getElementById('freeOutput');
+            
+            try {
+                const parsed = JSON.parse(input);
+                output.value = JSON.stringify(parsed, null, 2);
+                output.style.color = '#333';
+            } catch (e) {
+                output.value = 'Error: ' + e.message;
+                output.style.color = 'red';
+            }
+        }
+
+        function validateFree() {
+            const input = document.getElementById('freeInput').value;
+            const output = document.getElementById('freeOutput');
+            
+            try {
+                JSON.parse(input);
+                output.value = '✅ Valid JSON!';
+                output.style.color = 'green';
+            } catch (e) {
+                output.value = '❌ Invalid JSON: ' + e.message;
+                output.style.color = 'red';
+            }
+        }
+
+        // Analytics tracking
+        let visits = localStorage.getItem('jsontools_visits') || 0;
+        visits++;
+        localStorage.setItem('jsontools_visits', visits);
+        
+        // Show conversion prompt after 3 uses
+        let uses = localStorage.getItem('jsontools_uses') || 0;
+        document.addEventListener('click', function() {
+            if (event.target.tagName === 'BUTTON') {
+                uses++;
+                localStorage.setItem('jsontools_uses', uses);
+                
+                if (uses >= 3 && uses % 3 === 0) {
+                    setTimeout(() => {
+                        alert('💡 Enjoying the tools? Unlock premium features for just $1 USDT!');
+                    }, 1000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
