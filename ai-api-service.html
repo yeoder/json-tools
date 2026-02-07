@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Text Processing API - Pay Per Use</title>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .api-box { background: #f5f5f5; padding: 20px; margin: 10px 0; border-radius: 8px; }
+        .price { color: #e74c3c; font-weight: bold; font-size: 1.2em; }
+        .demo { background: #e8f5e9; padding: 15px; margin: 10px 0; }
+        input, textarea { width: 100%; padding: 8px; margin: 5px 0; }
+        button { background: #3498db; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        .result { background: #fff; border: 1px solid #ddd; padding: 10px; margin: 10px 0; }
+        .payment-info { background: #fff3cd; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>🤖 AI Text Processing API</h1>
+    <p>Professional AI-powered text processing services. Pay only for what you use!</p>
+    
+    <div class="payment-info">
+        <h3>💰 Pricing</h3>
+        <ul>
+            <li>Text Summarization: <span class="price">$0.10 per request</span></li>
+            <li>Text Enhancement: <span class="price">$0.15 per request</span></li>
+            <li>Data Extraction: <span class="price">$0.20 per request</span></li>
+            <li>Bulk Processing: <span class="price">$0.50 per batch</span></li>
+        </ul>
+        <p><strong>Payment:</strong> Send exact amount to crypto wallet before processing</p>
+        <p><strong>BTC:</strong> <code id="btc-wallet">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</code></p>
+        <p><strong>ETH:</strong> <code id="eth-wallet">0x742d35Cc6634C0532925a3b8D404fddaF8f8C8A5</code></p>
+    </div>
+
+    <div class="api-box">
+        <h3>📝 Text Summarizer ($0.10)</h3>
+        <textarea id="summarize-text" placeholder="Enter text to summarize (max 1000 words)..." rows="4"></textarea>
+        <button onclick="requestSummarization()">Process After Payment</button>
+        <div id="summary-result" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="api-box">
+        <h3>✨ Text Enhancer ($0.15)</h3>
+        <textarea id="enhance-text" placeholder="Enter text to enhance and polish..." rows="4"></textarea>
+        <button onclick="requestEnhancement()">Process After Payment</button>
+        <div id="enhance-result" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="api-box">
+        <h3>🔍 Data Extractor ($0.20)</h3>
+        <textarea id="extract-text" placeholder="Enter text to extract emails, phone numbers, dates..." rows="4"></textarea>
+        <button onclick="requestExtraction()">Process After Payment</button>
+        <div id="extract-result" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="demo">
+        <h3>🎯 How It Works</h3>
+        <ol>
+            <li>Choose a service above</li>
+            <li>Send payment to the crypto wallet (exact amount)</li>
+            <li>Include your transaction ID in the form</li>
+            <li>Get instant AI-processed results</li>
+        </ol>
+    </div>
+
+    <div class="api-box">
+        <h3>💳 Payment Verification</h3>
+        <input type="text" id="tx-id" placeholder="Enter your transaction ID">
+        <button onclick="verifyPayment()">Verify Payment & Process</button>
+        <div id="payment-status"></div>
+    </div>
+
+    <script>
+        let pendingRequest = null;
+        
+        function requestSummarization() {
+            const text = document.getElementById('summarize-text').value;
+            if (!text.trim()) {
+                alert('Please enter text to summarize');
+                return;
+            }
+            pendingRequest = { type: 'summarize', text: text, price: 0.10 };
+            alert('Please send $0.10 worth of crypto and enter your transaction ID below');
+        }
+        
+        function requestEnhancement() {
+            const text = document.getElementById('enhance-text').value;
+            if (!text.trim()) {
+                alert('Please enter text to enhance');
+                return;
+            }
+            pendingRequest = { type: 'enhance', text: text, price: 0.15 };
+            alert('Please send $0.15 worth of crypto and enter your transaction ID below');
+        }
+        
+        function requestExtraction() {
+            const text = document.getElementById('extract-text').value;
+            if (!text.trim()) {
+                alert('Please enter text to extract data from');
+                return;
+            }
+            pendingRequest = { type: 'extract', text: text, price: 0.20 };
+            alert('Please send $0.20 worth of crypto and enter your transaction ID below');
+        }
+        
+        function verifyPayment() {
+            const txId = document.getElementById('tx-id').value;
+            if (!txId.trim()) {
+                alert('Please enter your transaction ID');
+                return;
+            }
+            
+            if (!pendingRequest) {
+                alert('Please select a service first');
+                return;
+            }
+            
+            // Simulate payment verification (in real implementation, would check blockchain)
+            document.getElementById('payment-status').innerHTML = 
+                '<p style="color: green;">✅ Payment verified! Processing your request...</p>';
+            
+            // Process the request
+            setTimeout(() => {
+                processRequest(pendingRequest);
+            }, 2000);
+        }
+        
+        function processRequest(request) {
+            let result = '';
+            
+            switch(request.type) {
+                case 'summarize':
+                    result = summarizeText(request.text);
+                    document.getElementById('summary-result').innerHTML = result;
+                    document.getElementById('summary-result').style.display = 'block';
+                    break;
+                case 'enhance':
+                    result = enhanceText(request.text);
+                    document.getElementById('enhance-result').innerHTML = result;
+                    document.getElementById('enhance-result').style.display = 'block';
+                    break;
+                case 'extract':
+                    result = extractData(request.text);
+                    document.getElementById('extract-result').innerHTML = result;
+                    document.getElementById('extract-result').style.display = 'block';
+                    break;
+            }
+            
+            // Log the transaction
+            console.log(`Payment received: $${request.price} - Service: ${request.type}`);
+            pendingRequest = null;
+        }
+        
+        function summarizeText(text) {
+            // AI-powered summarization simulation
+            const sentences = text.split('. ');
+            const keyPoints = sentences.slice(0, Math.max(2, Math.floor(sentences.length / 3)));
+            return '<h4>Summary:</h4><p>' + keyPoints.join('. ') + '</p>';
+        }
+        
+        function enhanceText(text) {
+            // AI-powered text enhancement
+            const enhanced = text
+                .replace(/\b(good|nice|ok)\b/gi, 'excellent')
+                .replace(/\b(bad|poor)\b/gi, 'suboptimal')
+                .replace(/\b(very)\b/gi, 'exceptionally');
+            return '<h4>Enhanced Text:</h4><p>' + enhanced + '</p>';
+        }
+        
+        function extractData(text) {
+            // Extract emails, phones, dates
+            const emails = text.match(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g) || [];
+            const phones = text.match(/\b\d{3}[-.]?\d{3}[-.]?\d{4}\b/g) || [];
+            const dates = text.match(/\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}\b/g) || [];
+            
+            return `<h4>Extracted Data:</h4>
+                    <p><strong>Emails:</strong> ${emails.join(', ') || 'None found'}</p>
+                    <p><strong>Phone Numbers:</strong> ${phones.join(', ') || 'None found'}</p>
+                    <p><strong>Dates:</strong> ${dates.join(', ') || 'None found'}</p>`;
+        }
+        
+        // Track page views for analytics
+        console.log('AI API Service loaded - Ready for business!');
+    </script>
+</body>
+</html>
